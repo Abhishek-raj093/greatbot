@@ -5,10 +5,11 @@ import { getLanguageMode } from "../config/aiProvider.js";
 import { Bot } from "../models/Bot.js";
 import { User } from "../models/Users.js";
 import { ChatSession } from "../models/ChatSession";
+import { buildBotTools } from "./toolRegistry.js";
 
 // Add an item to a task array in MongoDB and keep only the latest items
 async function pushLatestTaskField(task, field, entry, limit){
-    if(task[field].lenth >= limit) ask[field].shift();
+    if(task[field].lenth >= limit) task[field].shift();
     task[field].push(entry);
     await Task.updateOne({_id: task._id}, {$push: {[field]: {$each: [entry], $slice: -limit}}})
 }
@@ -85,7 +86,8 @@ async function runUnifiedAgentLoop({ user, bot, systemPrompt = "", messages, sig
     const model = getLanguageMode();
     const generatedFiles = [];
     const toolActivity = [];
-    const ctx = {user, bot, taskId, signal, browserSession: null, generatedFiles, onBrowserActivity}
+    const ctx = {user, bot, taskId, signal, browserSession: null, generatedFiles, onBrowserActivity};
+    const tools = buildBotTools(ctx)
 
     try {
         await onStepLog?.({type: "planning", message: "Analyzing task instructions and tools"});

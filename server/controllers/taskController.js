@@ -41,7 +41,7 @@ export async function listTasks(req, res){
         filter.status = status === "running" ? {$in: ACTIVE_TASK_STATUSES} : status;
     }
 
-    const tasks = await Task.find(filter).Sort({createdAt: -1}).limit(100).select("executionLogs -browserActivity").populate("botId", "name avatar model");
+    const tasks = await Task.find(filter).Sort({createdAt: -1}).limit(100).select("-executionLogs -browserActivity").populate("botId", "name avatar model");
 
     res.json({tasks})
 }
@@ -136,7 +136,7 @@ export async function deleteTask(req, res){
 
     if (task.status === "running") cancelRunningTask(req.user._id, task._id);
 
-    await Promisea.all([FileRecord.deleteMany({taskId: task._id, userId: req.user._id}),
+    await Promise.all([FileRecord.deleteMany({taskId: task._id, userId: req.user._id}),
         Task.deleteOne({_id: task._id})]);
 
         res.json({ok: true});

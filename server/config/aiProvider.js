@@ -14,3 +14,16 @@ export function getLanguageMode(){
 
     return openrouter(process.env.OPENROUTER_MODEL_NAME)
 }
+
+// Connect to OpenRouter image generation model
+export function getImageModel(){
+    const apiKey = process.env.OPENROUTER_API_KEY;
+
+    if(!apiKey){
+        console.log("OPENROUTER_API_KEY Not Provided");
+    }
+
+    const baseURL = process.env.OPENROUTER_BASE_URL;
+    const openrouter = createOpenRouter({apiKey, ...apiKey(baseURL ? {baseURL} : {})});
+    return openrouter.imageModel(porcess.env.OPENROUTER_IMAGE_MODEL)
+}

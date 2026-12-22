@@ -1,235 +1,323 @@
+# 💳 HooBank Landing Page
+
 <p align="center">
-  <img src="Client/src/assets/Hero.png" alt="Project Banner" />
+  <img src="public/Hero.png" alt="HooBank landing page interface screenshot" />
 </p>
 
 <div align="center">
-    <img src="https://img.shields.io/badge/-Vite-black?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
-    <img src="https://img.shields.io/badge/-React-black?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/-Tailwind_CSS-black?style=for-the-badge&logo=tailwindcss&logoColor=38B2AC" alt="Tailwind CSS" />
-    <img src="https://img.shields.io/badge/-Axios-black?style=for-the-badge&logo=axios&logoColor=5A29E4" alt="Axios" />
-    <img src="https://img.shields.io/badge/-Node.js-black?style=for-the-badge&logo=node.js&logoColor=339933" alt="Node.js" />
-    <img src="https://img.shields.io/badge/-Express.js-black?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
-    <img src="https://img.shields.io/badge/-MongoDB-black?style=for-the-badge&logo=mongodb&logoColor=47A248" alt="MongoDB" />
-    <img src="https://img.shields.io/badge/-Mongoose-black?style=for-the-badge&logo=mongoose&logoColor=880000" alt="Mongoose" />
-    <img src="https://img.shields.io/badge/-BrowserBase-black?style=for-the-badge&logo=browserstack&logoColor=white" alt="BrowserBase" />
-    <img src="https://img.shields.io/badge/-Gemini-black?style=for-the-badge&logo=google&logoColor=4285F4" alt="Gemini" />
-    <img src="https://img.shields.io/badge/-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+
+  <img src="https://img.shields.io/badge/-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/-React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/-Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/-CSS-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS" />
+
 </div>
 
-<p align="center">
-  <strong>Rank Pilot</strong> is an AI-powered SEO rank tracker that analyzes websites, monitors keyword performance, and presents insights through a modern dashboard.
-</p>
-
 ---
 
-## 📑 Table of Contents
+## 📖 Overview
 
-- [✨ Features](#-features)
-- [🛠️ Tech Stack & Documentation](#️-tech-stack--documentation)
-- [📁 Project Structure](#-project-structure)
-- [⚡ Getting Started](#-getting-started)
-- [🔐 Environment Variables](#-environment-variables)
-- [📜 Scripts](#-scripts)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+> **HooBank Landing Page** is a responsive fintech website that presents a modern digital banking experience. It combines branded navigation, payment and billing highlights, customer feedback, partner logos, statistics, and calls to action in a polished single-page interface.
 
----
+Built with **React 18**, **Vite**, and **Tailwind CSS 3**, the project provides a clean starting point for a banking or financial technology landing page on desktop and mobile devices.
+
+### 🔍 What You Can Do
+
+| Feature | Details |
+| :--- | :--- |
+| **Explore the Hero** | View the HooBank promotion, payment call-to-action, and discount message |
+| **Review Statistics** | Browse active-user, company, and transaction metrics |
+| **Discover Benefits** | Explore rewards, security, and balance-transfer features |
+| **View the Product** | Review billing, card-deal, and payment highlights |
+| **Read Testimonials** | Browse customer feedback and professional profiles |
+| **Navigate the Page** | Use the desktop or mobile navigation menu |
+| **Browse on Any Screen** | View a responsive layout with adapted spacing and controls |
+
+### 🧭 How It Works
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <h3>💳 1. Discover</h3>
+      <p>Open the page and explore the HooBank hero section.</p>
+    </td>
+    <td width="33%" align="center">
+      <h3>📊 2. Explore the Benefits</h3>
+      <p>Review statistics, features, billing information, and card details.</p>
+    </td>
+    <td width="33%" align="center">
+      <h3>🚀 3. Take Action</h3>
+      <p>Select a call-to-action button and continue through the page.</p>
+    </td>
+  </tr>
+</table>
+
+> ⚡ **Built for a smooth experience** — React manages the component structure, Tailwind CSS creates the responsive layout, and custom CSS gradients provide the visual design.
 
 ## ✨ Features
 
-- User authentication with JWT
-- SEO analysis powered by BrowserBase and Gemini AI
-- Keyword rank tracking and history reporting
-- Secure API backend with Express and MongoDB
-- Responsive React UI with Vite and Tailwind CSS
-- Background cron-based tracking for rank updates
+- 📱 Responsive desktop and mobile navigation
+- 💳 Banking hero artwork and promotional copy
+- 📊 User, company, and transaction statistics
+- 🎁 Rewards and credit-card feature highlights
+- 🧾 Billing and card-deal sections
+- 💬 Customer testimonial cards
+- 🤝 Partner and client logos
+- 🌐 Social media and organized footer navigation
+- 🎨 Custom Tailwind colors, gradients, and typography
+- 🖼️ Local logo, illustration, and profile assets
 
----
+## 🛠️ Tech Stack
 
-## 🛠️ Tech Stack & Documentation
+- ⚛️ React 18
+- ⚡ Vite 8
+- 🎨 Tailwind CSS 3
+- 🧰 PostCSS
+- 🎯 Autoprefixer
+- 🟨 JavaScript and JSX
+- 🎨 Poppins web font
 
-### **Frontend Technologies**
+## 🚀 Getting Started
 
-- **React**  
-  A popular JavaScript library for building rich user interfaces.  
-  [Official Documentation](https://react.dev/)
+### 📋 Prerequisites
 
-- **Vite**  
-  A fast build tool and development server for modern web apps.  
-  [Official Documentation](https://vitejs.dev/)
+- Node.js 18 or newer
+- npm
+- A modern browser such as Chrome, Edge, Firefox, or Safari
+- Visual Studio Code or another code editor
 
-- **Tailwind CSS**  
-  A utility-first CSS framework for building responsive interfaces quickly.  
-  [Official Documentation](https://tailwindcss.com/)
+Check the installed versions:
 
-- **Axios**  
-  A promise-based HTTP client for making API requests from the frontend.  
-  [Official Documentation](https://axios-http.com/docs/intro)
+```bash
+node --version
+npm --version
+```
 
-- **React Context API**  
-  Enables global state management without deep prop drilling.  
-  [Official Documentation](https://react.dev/reference/react/useContext)
+### 📂 Open the Project
 
----
+```bash
+cd D:\project_hoobank
+```
 
-### **Backend Technologies**
+The project can also be opened directly through Visual Studio Code.
 
-- **Node.js**  
-  A JavaScript runtime for building scalable server-side applications.  
-  [Official Documentation](https://nodejs.org/en/docs)
+### 📦 Install Dependencies
 
-- **Express.js**  
-  A minimal and flexible Node.js framework for APIs and web servers.  
-  [Official Documentation](https://expressjs.com/)
+Install the exact dependency versions in `package-lock.json`:
 
-- **MongoDB**  
-  A document-oriented NoSQL database for flexible data storage.  
-  [Official Documentation](https://www.mongodb.com/docs/)
+```bash
+npm ci
+```
 
-- **Mongoose**  
-  An ODM library for MongoDB with schema-based modeling.  
-  [Official Documentation](https://mongoosejs.com/docs/)
+Use `npm install` instead when adding or updating packages:
 
-- **jsonwebtoken (JWT)**  
-  Used for secure authentication and token handling.  
-  [Official Documentation](https://github.com/auth0/node-jsonwebtoken)
+```bash
+npm install
+```
 
-- **dotenv**  
-  Loads environment variables from `.env` files into `process.env`.  
-  [Official Documentation](https://github.com/motdotla/dotenv)
+### ▶️ Run the Development Server
 
-- **BrowserBase API**  
-  Used for website scraping and page data collection.  
-  [BrowserBase Documentation](https://www.browserbase.com/)
+```bash
+npm run dev
+```
 
-- **Gemini AI**  
-  Provides AI-powered SEO analysis and content insights.  
-  [Google Gemini Documentation](https://developers.generativeai.google/)
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
-- **node-cron**  
-  Runs scheduled rank tracking updates in the background.
-  [Official Documentation](https://www.npmjs.com/package/node-cron)
+Vite automatically reloads the page whenever source files change. Press `Ctrl+C` to stop the server.
 
----
+To use another port:
+
+```bash
+npm run dev -- --port 3000
+```
+
+### 🏗️ Build for Production
+
+```bash
+npm run build
+```
+
+The production files are generated in the `dist` directory.
+
+### 👀 Preview the Production Build
+
+```bash
+npm run preview
+```
+
+## 🖥️ Local Preview
+
+After starting the development server, open `http://localhost:5173` in a browser. Confirm that the navigation, hero artwork, statistics, feature cards, testimonials, partner logos, and footer render correctly.
+
+Before finishing changes, run:
+
+```bash
+npm run build
+```
+
+## 🔗 Available Sections
+
+| Section | Component | Description |
+| :--- | :--- | :--- |
+| `Navigation` | `Navbar.jsx` | HooBank logo, menu links, and mobile menu |
+| `Hero` | `Hero.jsx` | Main banking promotion and getting-started control |
+| `Statistics` | `Stats.jsx` | User, company, and transaction metrics |
+| `Business` | `Business.jsx` | Rewards and card-benefit features |
+| `Billing` | `Billing.jsx` | Payment, billing, and store imagery |
+| `Card Deal` | `CardDeal.jsx` | Featured card-deal promotion |
+| `Testimonials` | `Testimonials.jsx` | Customer feedback cards |
+| `Partners` | `Clients.jsx` | Airbnb, Binance, Coinbase, and Dropbox logos |
+| `Call to Action` | `CTA.jsx` | Final conversion prompt |
+| `Footer` | `Footer.jsx` | Useful links, social links, and copyright |
+
+## 🎨 Customization
+
+- Update theme colors and fonts in `tailwind.config.cjs`.
+- Change reusable layout styles in `src/style.js`.
+- Replace images and icons in `src/assets/`.
+- Replace the README preview with a preferred screenshot.
+- Update page composition in `src/App.jsx`.
+- Change navigation, features, statistics, feedback, and footer content in `src/constants/index.js`.
+- Modify section components in `src/components/`.
+- Update Tailwind breakpoints and content paths in `tailwind.config.cjs`.
+
+## 🌐 Browser Support
+
+- 🌐 Google Chrome
+- 🔷 Microsoft Edge
+- 🦊 Mozilla Firefox
+- 🧭 Safari
+- ⚙️ Other modern browsers with ES module support
+
+## 🔍 Troubleshooting
+
+> 💡 **Quick tip:** Check the terminal and browser console first. Most setup issues are related to dependencies, ports, asset paths, or Tailwind configuration.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📦 Dependencies Cannot Be Installed</h3>
+      <p><strong>Symptoms:</strong> npm reports missing packages or exits with installation errors.</p>
+      <p><strong>Try this:</strong></p>
+      <p>Confirm that Node.js and npm are installed, open the terminal inside the project folder, and reinstall dependencies using the package lock file.</p>
+      <p>Also remove an interrupted <code>node_modules</code> folder before retrying.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🚪 Port 5173 Is Already in Use</h3>
+      <p><strong>Symptoms:</strong> Vite cannot start on the default local address.</p>
+      <p><strong>Try this:</strong></p>
+      <p>Start the development server with port 3000 instead. Open <code>http://localhost:3000</code>, or use the alternate URL printed in the terminal.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🖼️ Images Do Not Load</h3>
+      <p><strong>Symptoms:</strong> Blank image areas or broken asset icons appear in the page.</p>
+      <p><strong>Check these items:</strong></p>
+      <ul>
+        <li>Imported asset paths match files in <code>src/assets/</code>.</li>
+        <li>File and directory capitalization is exact.</li>
+        <li>Vite is restarted after moving or renaming assets.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🎨 Styles Do Not Apply</h3>
+      <p><strong>Symptoms:</strong> Components render without the expected colors or layout.</p>
+      <p><strong>Check these items:</strong></p>
+      <ul>
+        <li><code>index.css</code> is imported by <code>main.jsx</code>.</li>
+        <li><code>tailwind.config.cjs</code> includes the source files.</li>
+        <li>The development server is running without build errors.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+### ✅ Setup Health Checklist
+
+| Check | Expected Result |
+| :--- | :--- |
+| 🟢 Node.js | Installed and available in the terminal |
+| 🟢 npm | Installed with Node.js |
+| 🟢 Dependencies | `node_modules/` is created successfully |
+| 🟢 Development Server | Vite prints a local URL |
+| 🟢 Browser Page | Navigation, hero, features, and footer are visible |
+| 🟢 Responsive Layout | Mobile navigation and section spacing work correctly |
+| 🟢 Production Build | `npm run build` finishes successfully |
 
 ## 📁 Project Structure
 
 ```text
-Rank Pilot/
-├── Client/         # React frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   └── assets/
-│   ├── public/
-│   └── ...
-├── Server/         # Node.js backend
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── config/
-│   ├── services/
-│   └── ...
+hoobank/
+├── public/
+│   └── hoobank.svg
+├── src/
+│   ├── assets/
+│   │   ├── logo.svg
+│   │   ├── robot.png
+│   │   ├── bill.png
+│   │   ├── card.png
+│   │   └── people01.png
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Stats.jsx
+│   │   ├── Business.jsx
+│   │   ├── Billing.jsx
+│   │   ├── CardDeal.jsx
+│   │   ├── Testimonials.jsx
+│   │   ├── Clients.jsx
+│   │   ├── CTA.jsx
+│   │   └── Footer.jsx
+│   ├── constants/
+│   │   └── index.js
+│   ├── App.jsx
+│   ├── index.css
+│   ├── main.jsx
+│   └── style.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── postcss.config.cjs
+├── tailwind.config.cjs
+├── vite.config.js
 └── README.md
 ```
 
----
+## 🗺️ Roadmap
 
-## ⚡ Getting Started
+| Status | Planned Enhancement |
+| :---: | :--- |
+| 🟢 | Improve keyboard and touch navigation |
+| 🟢 | Add additional accessible labels |
+| 🟡 | Implement working navigation routes |
+| 🟡 | Add merchandise or account detail sections |
+| 🟡 | Add responsive mobile navigation |
+| 🔵 | Replace placeholder content |
+| 🔵 | Add automated component and end-to-end tests |
 
-### Prerequisites
+<div align="center">
 
-- Node.js (v18+ recommended)
-- npm
-- MongoDB Atlas account or local MongoDB
-- BrowserBase API key
-- Gemini API key
+**🟢 Ready to build • 🟡 In exploration • 🔵 Planned for the future**
 
-### Installation
+</div>
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/yourusername/seo-rank-tracker.git
-   cd seo-rank-tracker
-   ```
+## 📝 Development Notes
 
-2. **Install backend dependencies:**
-   ```bash
-   cd Server
-   npm install
-   ```
+> A lightweight, component-driven HooBank interface built to stay simple, responsive, and easy to extend.
 
-3. **Install frontend dependencies:**
-   ```bash
-   cd ../Client
-   npm install
-   ```
+| Area | Implementation |
+| :--- | :--- |
+| 💳 **Content** | Banking promotion and product details are rendered in React components |
+| 🎨 **Design System** | Tailwind CSS defines layouts, spacing, breakpoints, and typography |
+| 🖼️ **Assets** | Illustrations, logos, icons, and profile images are stored locally |
+| 📱 **Responsive Layout** | Tailwind breakpoints reorganize content across screen sizes |
+| 🧩 **Architecture** | Navigation, hero, product, testimonial, and footer areas are reusable components |
+| ⚡ **Build Tool** | Vite provides fast development and production builds |
 
-4. **Configure environment variables:**
-   - Create a `.env` file in `Server` and add required credentials.
-   - Create a `.env` file in `Client` if you need to override `VITE_BACKEND_URL`.
+<div align="center">
 
-5. **Start the backend:**
-   ```bash
-   cd ../Server
-   npm run server
-   ```
+**Fast ⚡ • Modular 🧩 • Responsive 📱 • Easy to customize 🎨**
 
-6. **Start the frontend:**
-   ```bash
-   cd ../Client
-   npm run dev
-   ```
-
-7. **Open the app:**
-   Visit [http://localhost:5173](http://localhost:5173)
-
----
-
-## 🔐 Environment Variables
-
-### Server (`Server/.env`)
-
-- `PORT` – Port for the backend server (default: `5000`)
-- `MONGODB_URI` – MongoDB connection string
-- `JWT_SECRET` – Secret for JWT authentication
-- `GEMINI_API_KEY` – API key for Google Gemini AI
-- `BROWSERBASE_API_KEY` – API key for BrowserBase page scraping
-
-### Client (`Client/.env`)
-
-- `VITE_BACKEND_URL` – Backend API base URL (default: `http://localhost:5000`)
-
----
-
-## 📜 Scripts
-
-### Server
-
-- `npm run start` – Start backend server
-- `npm run server` – Start backend with nodemon for development
-
-### Client
-
-- `npm run dev` – Start frontend development server
-- `npm run build` – Build frontend for production
-- `npm run preview` – Preview production build locally
-- `npm run lint` – Run ESLint checks
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests for bug fixes, new features, or improvements.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-**Rank Pilot** – AI-powered SEO analysis and rank tracking with React, Express, and MongoDB.
+</div>

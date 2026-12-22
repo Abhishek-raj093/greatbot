@@ -1,15 +1,15 @@
 import { generateText, stepCountIs } from "ai";
 import { activeTaskControllers, buildSynthesisPrompt, buildSystemPrompt, collectToolFindings, FILE_INTENT_REGEX, getToolProgressLabel, MAX_TASK_STEPS, resolveTaskAbortError, withTaskController } from "../data/assets.js";
 import { Task } from "../models/Task.js";
-import { getLanguageMode } from "../config/aiProvider.js";
+import { getLanguageModel } from "../config/aiProvider.js";
 import { Bot } from "../models/Bot.js";
 import { User } from "../models/Users.js";
-import { ChatSession } from "../models/ChatSession";
+import { ChatSession } from "../models/ChatSession.js";
 import { buildBotTools } from "./toolRegistry.js";
 
 // Add an item to a task array in MongoDB and keep only the latest items
 async function pushLatestTaskField(task, field, entry, limit){
-    if(task[field].lenth >= limit) task[field].shift();
+    if(task[field].length >= limit) task[field].shift();
     task[field].push(entry);
     await Task.updateOne({_id: task._id}, {$push: {[field]: {$each: [entry], $slice: -limit}}})
 }
@@ -83,7 +83,7 @@ async function finalizeOutput({model, systemPrompt, userPromptContent, result, t
 }
 
 async function runUnifiedAgentLoop({ user, bot, systemPrompt = "", messages, signal, taskId = null, maxSteps = 20, onStepLog, onBrowserActivity }){
-    const model = getLanguageMode();
+    const model = getLanguageModel();
     const generatedFiles = [];
     const toolActivity = [];
     const ctx = {user, bot, taskId, signal, browserSession: null, generatedFiles, onBrowserActivity};
@@ -101,12 +101,12 @@ async function runUnifiedAgentLoop({ user, bot, systemPrompt = "", messages, sig
             abortSignal: signal,
             onStepFinish: async({text, toolCalls, toolResults})=>{
                 if(toolCalls?.length){
-                    const resultsById = Object.fromEntries((toolResults || []).map((r)=>[r.toolcallId, r]));
+                    const resultsById = Object.fromEntries((toolResults || []).map((r)=>[r.toolCallId, r]));
                     for(const tc of toolCalls){
                         const callArgs = tc.input ?? tc.args ?? {};
                         const progressMsg = getToolProgressLabel(tc.toolName, callArgs);
-                        const tr = resultsById[tc.toolcallId];
-                        const errStr = tr?.isError ? String(tr.output || "Tool failed") : tr?.output?.error ? Sting(tr.output.error) : "";
+                        const tr = resultsById[tc.toolCallId];
+                        const errStr = tr?.isError ? String(tr.output || "Tool failed") : tr?.output?.error ? String(tr.output.error) : "";
 
                         await onStepLog?.({
                             type: errStr? "tool_error" : tc.toolName === "generate_report" ? "generating_report" : "tool_started",
@@ -177,7 +177,7 @@ export async function startTaskExecution(taskId, userId){
                 user,
                 bot,
                 systemPrompt,
-                message: [{role: "user", content: `Task Title: ${task.title} \n\nInstructions:\n${task.description}`}],
+                messages: [{role: "user", content: `Task Title: ${task.title} \n\nInstructions:\n${task.description}`}],
                 signal: controller.signal,
                 taskId: task._id,
                 maxSteps: MAX_TASK_STEPS,
@@ -197,7 +197,7 @@ export async function startTaskExecution(taskId, userId){
 
 // AI chat reply using the recent message history
 export async function runAIChat({user, bot, chatSession, userMessage}){
-    const history = (ChatSession.messages || []).slice(-10).map((m)=>({role: m.role, content: m.content}));
+    const history = (chatSession.messages || []).slice(-10).map((m)=>({role: m.role, content: m.content}));
     history.push({role: "user", content: userMessage});
 
     const systemPrompt = await buildSystemPrompt({bot});

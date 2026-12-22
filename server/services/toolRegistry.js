@@ -1,5 +1,5 @@
-import axios from 'axios';
-import { z } from 'zod';
+import axios from "axios";
+import { z } from "zod";
 import { buildRequestBody, formatReportContent, sanitizeHttpHeaders, TOOL_TIMEOUT_MS, truncateText, validateUrl } from "../data/assets.js";
 import { browserExtractText, browserNavigate, createBrowserSession, performBrowserbaseSearch } from "./browserService.js";
 import { savePrivateFile } from './storageService.js';
@@ -48,7 +48,7 @@ async function executeHttpRequest(args, ctx) {
     if (args.queryParams && typeof args.queryParams === "object") {
         for (const [k, v] of Object.entries(args.queryParams)) {
             if (v !== undefined && v !== null) {
-                targetUrl.searchParams.set(string(k), String(v));
+                targetUrl.searchParams.set(String(k), String(v));
             }
         }
     }
@@ -184,7 +184,7 @@ export function buildBotTools(ctx) {
     }
 
     if (enabled.apiRequests) {
-        tool.http_request = tool({
+        tools.http_request = tool({
             description: "Execute an HTTP API request (GET, POST, PUT, PATCH, DELETE) to an external public API.",
             inputSchema: z.object({
                 method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]).default("GET").describe("HTTP method."),

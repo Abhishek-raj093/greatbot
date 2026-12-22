@@ -14,7 +14,7 @@ export async function getDashboardStats(req, res){
         Task.aggregate([{$match: {userId}}, {$group: {_id: "$status", count: {$sum: 1}}}]),
         Bot.find({userId}).sort({createdAt: -1}).limit(4).lean(),
         Bot.find({userId}).select("_id name avatar model").lean(),
-        Task.find({userId}).Sort({createdAt: -1}).limit(6).select("-executionLogs - browserActivity").populate("botId", "name avatar model").lean()
+        Task.find({userId}).sort({createdAt: -1}).limit(6).select("-executionLogs -browserActivity").populate("botId", "name avatar model").lean()
     ])
 
     const counts = Object.fromEntries(statusCounts.map((r)=>[r._id, r.count]));
@@ -41,14 +41,14 @@ export async function listTasks(req, res){
         filter.status = status === "running" ? {$in: ACTIVE_TASK_STATUSES} : status;
     }
 
-    const tasks = await Task.find(filter).Sort({createdAt: -1}).limit(100).select("-executionLogs -browserActivity").populate("botId", "name avatar model");
+    const tasks = await Task.find(filter).sort({createdAt: -1}).limit(100).select("-executionLogs -browserActivity").populate("botId", "name avatar model");
 
     res.json({tasks})
 }
 
 // Get full deatils and logs for a single task
 export async function getTask(req, res){
-    const task = await Task.findOne({_id: req.param.id, userId: req.user._id}).populate("botId", "name avatar model enabledTools").lean();
+    const task = await Task.findOne({_id: req.params.id, userId: req.user._id}).populate("botId", "name avatar model enabledTools").lean();
     if(!task) return res.status(404).json({error: "Task not found."});
     res.json({task});
 }
@@ -75,7 +75,7 @@ export async function createTask(req, res){
         title: title || description.slice(0, 70),
         description,
         status: "pending",
-        executionLogs: [{timeStamp: new Date(), type: "created", message: `Task created and assigned to ${bot.name}`}],
+        executionLogs: [{timestamp: new Date(), type: "created", message: `Task created and assigned to ${bot.name}`}],
     })
 
     // Start AI execution in thebackground so HTTP resposnse returns immediately
@@ -87,7 +87,7 @@ export async function createTask(req, res){
 
 // Cancel an active or pending task
 export async function cancelTask(req, res){
-    const task = await Task.findOne({_id: req.param.id, userId: req.user._id});
+    const task = await Task.findOne({_id: req.params.id, userId: req.user._id});
     if(!task) return res.status(404).json({error: "Task not found."});
 
     if(!ACTIVE_TASK_STATUSES.includes(task.status)){

@@ -7,8 +7,8 @@ const fileRecordSchema = new mongoose.Schema({
     originalName: {type: String, required: true},
     mimeType: {type: String, required: true},
     format: {type: String, required: true},
-    size: {type: String, required: true},
-    data: {type: String, required: true, select: false},
+    size: {type: Number, required: true},
+    data: {type: Buffer, required: true, select: false},
 },{timestamps: true});
 
 fileRecordSchema.index({userId: 1, createdAt: -1})

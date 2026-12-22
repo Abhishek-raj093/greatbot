@@ -1,6 +1,6 @@
 import Browserbase from "@browserbasehq/sdk";
-// import { record } from "zod";
-import {browserbase, Stagehand} from "@browserbasehq/stagehand"
+import { validateUrl } from "../data/assets.js";
+import {browserbase, Stagehand} from "@browserbasehq/stagehand";
 import { normalizeSearchResults, truncateText } from "../data/assets.js";
 
 // Create a Browserbase client using the API key
@@ -30,12 +30,12 @@ export async function createBrowserSession(){
     let liveViewUrl = "";
 
     try {
-        browser = await browserbase.launch({apiKey, ...apiKey(projectId ? {projectId} : {}),
+        browser = await browserbase.launch({apiKey, ...(projectId ? {projectId} : {}),
         browserSettings: {blockAds: true, solveCaptchas: true, recordSession: true, logSession: true}});
 
         if(browser.sessionId){
             const debug = await bb.sessions.debug(browser.sessionId).catch(() => null)
-            liveViewUrl = debug?.debuggerFullScreenUrl || debug?.debuggerUrl || "";
+            liveViewUrl = debug?.debuggerFullscreenUrl || debug?.debuggerUrl || "";
         }
 
         stagehand = await Stagehand.create({browser})

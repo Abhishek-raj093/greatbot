@@ -8,7 +8,7 @@ export async function listFiles(req, res){
     const filter = {userId: req.user._id};
     if(req.query?.format && req.query.format !== "all") filter.format = String(req.query.format).toLowerCase();
 
-    const files = (await FileRecord.find(filter).select("-data")).sort({created: -1}).limit(200).populate("taskId", "title").populate("botId", "name").lean();
+    const files = await FileRecord.find(filter).select("-data").sort({createdAt: -1}).limit(200).populate("taskId", "title").populate("botId", "name").lean();
 
     res.json({files})
 }
@@ -25,7 +25,7 @@ export async function downloadFile(req, res){
     res.set({
         "Content-Type": fileRecord.mimeType || "application/octet-stream",
         "Content-Length": buffer.length,
-        "Content-Dispositon": buildContentDisposition(downloadName, line),
+        "Content-Disposition": buildContentDisposition(downloadName, inline),
         "X-Content-Type-Options": "nosniff",
     }).send(buffer);
 }

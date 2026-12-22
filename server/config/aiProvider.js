@@ -1,7 +1,7 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 
 // Connect to OpenRouter LLM Provider
-export function getLanguageMode(){
+export function getLanguageModel(){
     const apiKey = process.env.OPENROUTER_API_KEY;
 
     if (!apiKey){
@@ -10,7 +10,7 @@ export function getLanguageMode(){
 
     const baseURL = process.env.OPENROUTER_BASE_URL;
 
-    const openrouter = createOpenRouter({apiKey, ...apiKey(baseURL ? {baseURL} : {})});
+    const openrouter = createOpenRouter({apiKey, ...(baseURL ? {baseURL} : {})});
 
     return openrouter(process.env.OPENROUTER_MODEL_NAME)
 }
@@ -25,5 +25,5 @@ export function getImageModel(){
 
     const baseURL = process.env.OPENROUTER_BASE_URL;
     const openrouter = createOpenRouter({apiKey, ...apiKey(baseURL ? {baseURL} : {})});
-    return openrouter.imageModel(porcess.env.OPENROUTER_IMAGE_MODEL)
+    return openrouter.imageModel(process.env.OPENROUTER_IMAGE_MODEL)
 }

@@ -74,6 +74,10 @@ export async function logout(_req, res) {
         sameSite: "lax",
         path: "/"
     });
+    return res.status(200).json({
+        success: true,
+        message: "Logged out successfully"
+    });
 }
 
 // Return the currently logged-in user's information based on the auth token

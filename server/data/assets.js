@@ -264,7 +264,8 @@ export function errorHandler(err, _req, res, _next) {
     const isServerErr = status >= 500;
 
     if (isServerErr && process.env.NODE_ENV !== "production") {
-        console.error("[ServerError]", err.message);
+        // console.error("[ServerError]", err.message);
+        console.error("[ServerError]", err.stack || err);
     }
 
     res.status(status).json({

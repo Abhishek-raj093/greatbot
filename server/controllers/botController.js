@@ -4,7 +4,7 @@ import { ChatSession } from "../models/ChatSession.js";
 
 // List all bots belonging to the current user
 export async function listBots(req, res){
-    res.json({bots: (await Bot.find({userId: req.user._id})).toSorted({createdAt: -1}).lean()})
+    res.json({bots: await Bot.find({userId: req.user._id}).sort({createdAt: -1}).lean()})
 }
 
 // Get a single bot by ID for the current user

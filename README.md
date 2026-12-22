@@ -1,181 +1,235 @@
-# GreatBot
-
-GreatBot is a full-stack AI agent workspace for creating specialized bots, assigning tasks, chatting interactively, browsing the web, calling APIs, generating reports, and creating images.
-
-## Features
-
-- User signup, login, logout, and protected routes
-- Custom bots with names, descriptions, avatars, instructions, and enabled tools
-- Ready-to-use bot templates for research, marketing, data analysis, coding, personal assistance, reporting, and image generation
-- Background tasks with live status, execution logs, browser activity, retry, cancellation, and retry controls
-- Persistent chat sessions for every bot
-- Web search and Browserbase-powered page extraction
-- Authenticated HTTP requests to public APIs
-- Downloadable CSV, TXT, JSON, Markdown, HTML, and source-code reports
-- OpenRouter image generation
-- MongoDB-backed file storage and file management
-
-## Bot Avatars
-
-<p>
-  <img src="./client/public/character_1.png" alt="Blue music bot" width="110"/>
-  <img src="./client/public/character_2.png" alt="Mint plant bot" width="110"/>
-  <img src="./client/public/character_3.png" alt="Orange bot" width="110"/>
-  <img src="./client/public/character_4.png" alt="Purple star bot" width="110"/>
-  <img src="./client/public/character_5.png" alt="Yellow flower bot" width="110"/>
-  <img src="./client/public/character_6.png" alt="Pink cat bot" width="110"/>
-  <img src="./client/public/character_7.png" alt="Blue cloud bot" width="110"/>
-  <img src="./client/public/character_8.png" alt="Robot bot" width="110"/>
-  <img src="./client/public/character_9.png" alt="Green glasses bot" width="110"/>
+<p align="center">
+  <img src="Client/src/assets/Hero.png" alt="Project Banner" />
 </p>
 
-## Tech Stack
+<div align="center">
+    <img src="https://img.shields.io/badge/-Vite-black?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
+    <img src="https://img.shields.io/badge/-React-black?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+    <img src="https://img.shields.io/badge/-Tailwind_CSS-black?style=for-the-badge&logo=tailwindcss&logoColor=38B2AC" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/-Axios-black?style=for-the-badge&logo=axios&logoColor=5A29E4" alt="Axios" />
+    <img src="https://img.shields.io/badge/-Node.js-black?style=for-the-badge&logo=node.js&logoColor=339933" alt="Node.js" />
+    <img src="https://img.shields.io/badge/-Express.js-black?style=for-the-badge&logo=express&logoColor=white" alt="Express.js" />
+    <img src="https://img.shields.io/badge/-MongoDB-black?style=for-the-badge&logo=mongodb&logoColor=47A248" alt="MongoDB" />
+    <img src="https://img.shields.io/badge/-Mongoose-black?style=for-the-badge&logo=mongoose&logoColor=880000" alt="Mongoose" />
+    <img src="https://img.shields.io/badge/-BrowserBase-black?style=for-the-badge&logo=browserstack&logoColor=white" alt="BrowserBase" />
+    <img src="https://img.shields.io/badge/-Gemini-black?style=for-the-badge&logo=google&logoColor=4285F4" alt="Gemini" />
+    <img src="https://img.shields.io/badge/-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+</div>
 
-### Frontend
+<p align="center">
+  <strong>Rank Pilot</strong> is an AI-powered SEO rank tracker that analyzes websites, monitors keyword performance, and presents insights through a modern dashboard.
+</p>
 
-- React 19
-- Vite 8
-- React Router 7
-- Tailwind CSS 4
-- Axios
-- Lucide React
-- React Hot Toast
+---
 
-### Backend
+## 📑 Table of Contents
 
-- Node.js
-- Express 5
-- MongoDB and Mongoose
-- JSON Web Tokens
-- bcrypt
-- OpenRouter AI SDK
-- Browserbase and Stagehand
-- Zod
+- [✨ Features](#-features)
+- [🛠️ Tech Stack & Documentation](#️-tech-stack--documentation)
+- [📁 Project Structure](#-project-structure)
+- [⚡ Getting Started](#-getting-started)
+- [🔐 Environment Variables](#-environment-variables)
+- [📜 Scripts](#-scripts)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
 
-## Project Structure
+---
+
+## ✨ Features
+
+- User authentication with JWT
+- SEO analysis powered by BrowserBase and Gemini AI
+- Keyword rank tracking and history reporting
+- Secure API backend with Express and MongoDB
+- Responsive React UI with Vite and Tailwind CSS
+- Background cron-based tracking for rank updates
+
+---
+
+## 🛠️ Tech Stack & Documentation
+
+### **Frontend Technologies**
+
+- **React**  
+  A popular JavaScript library for building rich user interfaces.  
+  [Official Documentation](https://react.dev/)
+
+- **Vite**  
+  A fast build tool and development server for modern web apps.  
+  [Official Documentation](https://vitejs.dev/)
+
+- **Tailwind CSS**  
+  A utility-first CSS framework for building responsive interfaces quickly.  
+  [Official Documentation](https://tailwindcss.com/)
+
+- **Axios**  
+  A promise-based HTTP client for making API requests from the frontend.  
+  [Official Documentation](https://axios-http.com/docs/intro)
+
+- **React Context API**  
+  Enables global state management without deep prop drilling.  
+  [Official Documentation](https://react.dev/reference/react/useContext)
+
+---
+
+### **Backend Technologies**
+
+- **Node.js**  
+  A JavaScript runtime for building scalable server-side applications.  
+  [Official Documentation](https://nodejs.org/en/docs)
+
+- **Express.js**  
+  A minimal and flexible Node.js framework for APIs and web servers.  
+  [Official Documentation](https://expressjs.com/)
+
+- **MongoDB**  
+  A document-oriented NoSQL database for flexible data storage.  
+  [Official Documentation](https://www.mongodb.com/docs/)
+
+- **Mongoose**  
+  An ODM library for MongoDB with schema-based modeling.  
+  [Official Documentation](https://mongoosejs.com/docs/)
+
+- **jsonwebtoken (JWT)**  
+  Used for secure authentication and token handling.  
+  [Official Documentation](https://github.com/auth0/node-jsonwebtoken)
+
+- **dotenv**  
+  Loads environment variables from `.env` files into `process.env`.  
+  [Official Documentation](https://github.com/motdotla/dotenv)
+
+- **BrowserBase API**  
+  Used for website scraping and page data collection.  
+  [BrowserBase Documentation](https://www.browserbase.com/)
+
+- **Gemini AI**  
+  Provides AI-powered SEO analysis and content insights.  
+  [Google Gemini Documentation](https://developers.generativeai.google/)
+
+- **node-cron**  
+  Runs scheduled rank tracking updates in the background.
+  [Official Documentation](https://www.npmjs.com/package/node-cron)
+
+---
+
+## 📁 Project Structure
 
 ```text
-greatbot/
-├── client/                 # React and Vite frontend
-│   ├── public/             # Avatars and static assets
-│   └── src/
-│       ├── components/
-│       ├── context/
-│       ├── pages/
-│       ├── services/
-│       └── utils/
-└── server/                 # Express API
-    ├── config/
-    ├── controllers/
-    ├── middleware/
-    ├── models/
-    ├── routes/
-    └── services/
+Rank Pilot/
+├── Client/         # React frontend
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   └── assets/
+│   ├── public/
+│   └── ...
+├── Server/         # Node.js backend
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── config/
+│   ├── services/
+│   └── ...
+└── README.md
 ```
 
-## Prerequisites
+---
 
-- Node.js 20 or newer
+## ⚡ Getting Started
+
+### Prerequisites
+
+- Node.js (v18+ recommended)
 - npm
-- A MongoDB database
-- OpenRouter API key
-- Browserbase API key and project ID
+- MongoDB Atlas account or local MongoDB
+- BrowserBase API key
+- Gemini API key
 
-## Environment Variables
+### Installation
 
-Create `server/.env`:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/seo-rank-tracker.git
+   cd seo-rank-tracker
+   ```
 
-```dotenv
-CLIENT_URL=http://localhost:5173
-PORT=3000
-NODE_ENV=development
-JWT_SECRET=replace_with_a_long_random_secret
-MONGODB_URI=mongodb://127.0.0.1:27017/greatbot
+2. **Install backend dependencies:**
+   ```bash
+   cd Server
+   npm install
+   ```
 
-OPENROUTER_API_KEY=your_openrouter_api_key
-OPENROUTER_MODEL_NAME=your_openrouter_text_model
-OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
-OPENROUTER_IMAGE_MODEL=your_openrouter_image_model
+3. **Install frontend dependencies:**
+   ```bash
+   cd ../Client
+   npm install
+   ```
 
-BROWSERBASE_API_KEY=your_browserbase_api_key
-BROWSERBASE_PROJECT_ID=your_browserbase_project_id
-```
+4. **Configure environment variables:**
+   - Create a `.env` file in `Server` and add required credentials.
+   - Create a `.env` file in `Client` if you need to override `VITE_BACKEND_URL`.
 
-Create `client/.env`:
+5. **Start the backend:**
+   ```bash
+   cd ../Server
+   npm run server
+   ```
 
-```dotenv
-VITE_API_BASE_URL=http://localhost:3000
-```
+6. **Start the frontend:**
+   ```bash
+   cd ../Client
+   npm run dev
+   ```
 
-For a Vercel deployment, set `VITE_API_BASE_URL` to the deployed server URL and set `CLIENT_URL` to the deployed client origin.
+7. **Open the app:**
+   Visit [http://localhost:5173](http://localhost:5173)
 
-> Security: never commit real API keys or database credentials. Rotate credentials if they have already been exposed.
+---
 
-## Local Setup
+## 🔐 Environment Variables
 
-Install and run the backend:
+### Server (`Server/.env`)
 
-```powershell
-cd D:\greatbot\server
-npm install
-npm run server
-```
+- `PORT` – Port for the backend server (default: `5000`)
+- `MONGODB_URI` – MongoDB connection string
+- `JWT_SECRET` – Secret for JWT authentication
+- `GEMINI_API_KEY` – API key for Google Gemini AI
+- `BROWSERBASE_API_KEY` – API key for BrowserBase page scraping
 
-The API will be available at `http://localhost:3000`.
+### Client (`Client/.env`)
 
-In a second terminal, install and run the frontend:
+- `VITE_BACKEND_URL` – Backend API base URL (default: `http://localhost:5000`)
 
-```powershell
-cd D:\greatbot\client
-npm install
-npm run dev
-```
+---
 
-Open `http://localhost:5173`.
-
-## Available Scripts
-
-### Client
-
-```powershell
-npm run dev      # Start Vite development server
-npm run build    # Create a production build
-npm run preview  # Preview the production build locally
-```
+## 📜 Scripts
 
 ### Server
 
-```powershell
-npm start        # Start the Express server
-npm run server   # Start the server with nodemon
-```
+- `npm run start` – Start backend server
+- `npm run server` – Start backend with nodemon for development
 
-## API Overview
+### Client
 
-All protected routes require a valid JWT stored in an HTTP-only cookie.
+- `npm run dev` – Start frontend development server
+- `npm run build` – Build frontend for production
+- `npm run preview` – Preview production build locally
+- `npm run lint` – Run ESLint checks
 
-| Area | Base route | Purpose |
-| --- | --- | --- |
-| Authentication | `/api/auth` | Signup, login, logout, and current-user lookup |
-| Bots | `/api/bots` | Create, list, view, and delete bots |
-| Tasks | `/api/tasks` | Dashboard stats, task execution, status, retry, cancel, and delete |
-| Chat | `/api/chat` | Load, send messages, and clear bot chat sessions |
-| Files | `/api/files` | List, preview/download, and delete generated or uploaded files |
+---
 
-## Usage
+## 🤝 Contributing
 
-1. Create an account and sign in.
-2. Choose a bot template or create a custom bot.
-3. Select the bot's capabilities, such as web search, browser automation, API requests, report generation, or image generation.
-4. Start a chat or create a task.
-5. Monitor task progress and execution logs.
-6. Download generated files from the Files page.
+Contributions are welcome! Feel free to open issues or submit pull requests for bug fixes, new features, or improvements.
 
-## Deployment
+---
 
-The repository includes Vercel configuration for both applications:
+## 📄 License
 
-- `client/vercel.json` rewrites frontend routes to the React entry point.
-- `server/vercel.json` deploys `server.js` as a Vercel Node.js function.
+This project is licensed under the MIT License.
 
-Configure the environment variables in each Vercel project and update the CORS and API base URLs to match the deployed domains.
+---
+
+**Rank Pilot** – AI-powered SEO analysis and rank tracking with React, Express, and MongoDB.
